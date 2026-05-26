@@ -1,0 +1,23 @@
+# Real secrets — never commit
+.env
+.env.local
+.env.*.local
+.env.bak.*
+.env.backup
+.env.backup.*
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+logs/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local notes — pre-publish reminders, not for the repo
+NOTES.md

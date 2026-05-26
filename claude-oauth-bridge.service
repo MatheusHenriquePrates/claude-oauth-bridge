@@ -1,0 +1,18 @@
+[Unit]
+Description=Claude OAuth Bridge (HTTP server -> spawn `claude -p` with OAuth token)
+Documentation=https://docs.anthropic.com/claude/docs/claude-code
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/claude-oauth-bridge
+EnvironmentFile=/opt/claude-oauth-bridge/.env
+ExecStart=/usr/bin/node /opt/claude-oauth-bridge/server.js
+Restart=on-failure
+RestartSec=5
+StandardOutput=append:/var/log/claude-oauth-bridge.log
+StandardError=append:/var/log/claude-oauth-bridge.log
+
+[Install]
+WantedBy=multi-user.target
